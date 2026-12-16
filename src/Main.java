@@ -1,7 +1,7 @@
+import java.util.Locale;
+
 public class Main {
-
     public static void main(String[] args) {
-
         Student[] students = {
                 new Student("Aziza Bissimbayeva", "261698", "Big Data Analysis"),
                 new Student("Mariya Molokova", "261591", "Big Data Analysis"),
@@ -38,7 +38,7 @@ public class Main {
         System.out.println(course);
 
         System.out.println("\nHighest-credit student: " + course.highestCreditStudent());
-        System.out.printf("Course average GPA: %.2f%n", course.courseAverageGPA());
+        System.out.printf(Locale.US, "Course average GPA: %.2f%n", course.courseAverageGPA());
 
         System.out.println("\n===== Array Processing =====");
         System.out.println("Top student (highest GPA): " + getTopStudent(students));
@@ -54,27 +54,24 @@ public class Main {
         s.setCredits(35);
         System.out.println("After:  id=" + s.getId() + ", major=" + s.getMajor() + ", credits=" + s.getCredits());
 
-        // Scenario: the course title is updated
         System.out.println("\nScenario: the course title is updated.");
         System.out.println("Before: " + course.getCourseName() + " (instructor: " + course.getInstructor() + ")");
         course.setCourseName("Object-Oriented Programming in Java");
         System.out.println("After:  " + course.getCourseName() + " (instructor: " + course.getInstructor() + ")");
 
-        // ===== 7. Error handling demo =====
         System.out.println("\n===== Error Handling =====");
-        course.addStudent(students[0], 10);   // invalid index
+        course.addStudent(students[0], 10);
         try {
-            students[1].updateGPA(5.0);        // invalid GPA
+            students[1].updateGPA(5.0);
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
         try {
-            students[2].addCredits(-10);       // invalid credits
+            students[2].addCredits(-10);
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
-
 
     static Student getTopStudent(Student[] arr) {
         Student top = null;
@@ -95,7 +92,6 @@ public class Main {
         }
         return count;
     }
-
 
     static int totalCredits(Student[] arr) {
         int total = 0;

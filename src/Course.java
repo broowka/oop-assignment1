@@ -1,5 +1,6 @@
-public class Course {
+import java.util.Locale;
 
+public class Course {
     private String courseName;
     private String instructor;
     private Student[] students;
@@ -16,7 +17,6 @@ public class Course {
     public String getCourseName() {
         return courseName;
     }
-
     public String getInstructor() {
         return instructor;
     }
@@ -24,11 +24,9 @@ public class Course {
     public void setCourseName(String courseName) {
         this.courseName = courseName;
     }
-
     public void setInstructor(String instructor) {
         this.instructor = instructor;
     }
-
 
     public boolean addStudent(Student s, int index) {
         if (s == null) {
@@ -77,7 +75,7 @@ public class Course {
                     .append(students[i] == null ? "(empty)" : students[i].toString())
                     .append("\n");
         }
-        sb.append(String.format("  Average GPA: %.2f", courseAverageGPA()));
+        sb.append(String.format(Locale.US, "  Average GPA: %.2f", courseAverageGPA()));
         return sb.toString();
     }
 }
